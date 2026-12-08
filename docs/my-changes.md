@@ -6,7 +6,7 @@ Every change made to this setup, newest first. Add a line here each time somethi
 
 - **Keyboard:** the live layout (`tools/dump_vil.py`) matched `layouts/arman.vil` exactly, so the project didn't change. The layout and firmware live on the keyboard itself, so they go with it to the mini.
 - **herdr:** copied `~/.config/herdr/config.toml`, `scripts/` and `themes/` to the mini (this Mac is the source of truth). Mini backup: `config.toml.bak-before-sync-20261208`.
-- **Ghostty (mini):** added the `super+v` paste and `chain=csi:105;8u` keybinds, which Cmd+V image paste needs. The rest of the mini's Ghostty config wasn't changed. Backup: `config.ghostty.bak-before-sync-20261208`.
+- **Ghostty (mini):** copied the whole config (font size, Everforest theme, padding, the Cmd+V image-paste keybinds), `auto/theme.ghostty` and `~/.config/ghostty/themes`. Backup: `config.ghostty.bak-before-sync-20261208`.
 - **Handy (mini):** set Transcribe to `ctrl+option+command+t`, so hold T works there too. Backup: `settings_store.json.bak-before-sync-20261208`.
 - **Mini tools:** `brew install lazygit neovim`, for the `prefix+d` and `prefix+f` popups.
 
