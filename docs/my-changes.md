@@ -2,6 +2,30 @@
 
 Every change made to this setup, newest first. Add a line here each time something changes.
 
+## 2026-12-08: Mac mini matches this Mac
+
+- **Keyboard:** the live layout (`tools/dump_vil.py`) matched `layouts/arman.vil` exactly, so the project didn't change. The layout and firmware live on the keyboard itself, so they go with it to the mini.
+- **herdr:** copied `~/.config/herdr/config.toml`, `scripts/` and `themes/` to the mini (this Mac is the source of truth). Mini backup: `config.toml.bak-before-sync-20261208`.
+- **Ghostty (mini):** added the `super+v` paste and `chain=csi:105;8u` keybinds, which Cmd+V image paste needs. The rest of the mini's Ghostty config wasn't changed. Backup: `config.ghostty.bak-before-sync-20261208`.
+- **Handy (mini):** set Transcribe to `ctrl+option+command+t`, so hold T works there too. Backup: `settings_store.json.bak-before-sync-20261208`.
+- **Mini tools:** `brew install lazygit neovim`, for the `prefix+d` and `prefix+f` popups.
+
+## 2026-11-27: Cmd+V pastes images into Claude Code inside herdr
+
+- **Why:** Claude Code pastes images only on `Ctrl+V`, and `Ctrl+V` is the herdr prefix, so it never reaches the pane. Text paste with Cmd+V already worked.
+- **How:** Ghostty `keybind = super+v=paste_from_clipboard` plus `keybind = chain=csi:105;8u` (`ctrl+alt+shift+i`). herdr maps `ctrl+alt+shift+i` to `~/.config/herdr/scripts/image-paste.sh`, which sends `ctrl+v` to the focused pane only when the clipboard holds an image. With text, the script does nothing.
+- **Backups:** `~/.config/herdr/config.toml.bak25`, Ghostty `config.ghostty.bak10`.
+- **Undo:** remove the two Ghostty lines and the `ctrl+alt+shift+i` `[[keys.command]]` block.
+
+## 2026-11-13: Shorter holds, no hold-A, herdr prefix is Ctrl+V, Cmd+B and Ctrl+B hide the sidebar
+
+- **Hold times:** tap dances for `F` (Command, TD0), `D` (Option, TD1), `G` (Control, TD9) and `S` (layer 2, TD2) are now 110 ms (were 150, 150, 150, 170). Set in `layouts/arman.vil` (gitignored), pushed with `tools/restore_vil.py` (no flash). Backup: `layouts/arman.vil.bak-before-hold-times`.
+- **Hold A removed:** `A` is a plain `a` again (TD10, Cmd+Option, is unused).
+- **herdr prefix:** `prefix = "ctrl+v"` (was `ctrl+b`). `Ctrl+V` then `?` lists every binding. `remote_image_paste` moved to `ctrl+alt+shift+v`. `Ctrl+V` no longer reaches the shell in a pane.
+- **Sidebar:** `toggle_sidebar = ["prefix+b", "cmd+b", "ctrl+b"]`. Cmd+B reaches herdr straight from Ghostty (herdr accepts `cmd+` keys); tested and working. `Ctrl+B` no longer reaches the shell in a pane. A Ghostty `cmd+b` keybind that sent `ctrl+alt+b` did not work and was removed.
+- **Backups:** `~/.config/herdr/config.toml.bak21` to `.bak24`; Ghostty `config.ghostty.bak7` to `.bak9`.
+- **Undo:** put `150`/`170` back in the tap dances and plain `TD(10)` on `A`; set `prefix = "ctrl+b"`, drop `remote_image_paste` and `toggle_sidebar`.
+
 ## 2026-11-11: Layer button + ball drives herdr; Space still scrolls
 
 - **What:** hold the layer button (`MO(1)`, left thumb) and roll the ball. If you start rolling within 150 ms of pressing it, the ball moves between herdr panes. If you start later, left/right changes tab and up/down changes workspace. The mode is picked on the first roll of each hold.
