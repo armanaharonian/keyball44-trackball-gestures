@@ -340,7 +340,7 @@ static uint16_t       herdr_last_motion;
 // between panes; start later to change tab (left/right) or workspace
 // (up/down). Space (LT(1, KC_SPC)) turns on the same layer and still scrolls.
 #ifndef HERDR_LAYER_PANES_MS
-#    define HERDR_LAYER_PANES_MS 150
+#    define HERDR_LAYER_PANES_MS 400
 #endif
 
 static bool           herdr_layer_held;

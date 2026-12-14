@@ -2,6 +2,12 @@
 
 Every change made to this setup, newest first. Add a line here each time something changes.
 
+## 2026-12-14: Layer button waits longer before the ball changes tab or workspace
+
+- **What:** hold the layer button (left thumb) and roll the ball. Starting to roll within 400 ms of pressing it moves between panes (was 150 ms); starting later changes tab (left/right) or workspace (up/down).
+- **How:** `HERDR_LAYER_PANES_MS` in `keymap/keymap.c`.
+- **Undo:** set it back to 150 and reflash.
+
 ## 2026-12-08: Mac mini matches this Mac
 
 - **Keyboard:** the live layout (`tools/dump_vil.py`) matched `layouts/arman.vil` exactly, so the project didn't change. The layout and firmware live on the keyboard itself, so they go with it to the mini.
